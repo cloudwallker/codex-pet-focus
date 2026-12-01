@@ -10,7 +10,7 @@
   </DockPanel>
   <Grid Grid.Row="1" Margin="0,0,0,20">
    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
-   <Border Background="#1B2C32" CornerRadius="12" Padding="18" Margin="0,0,12,0"><StackPanel><TextBlock Text="今日专注" Foreground="#91B8A6"/><TextBlock Text="{Binding DailyTime}" FontSize="28" FontFamily="Cascadia Code,Consolas" Margin="0,8,0,0"/></StackPanel></Border>
+   <Border Background="#1B2C32" CornerRadius="12" Padding="18" Margin="0,0,12,0"><StackPanel><TextBlock Text="今日专注" Foreground="#91B8A6"/><TextBlock Text="{Binding DailyTime}" FontSize="28" FontFamily="Cascadia Code,Consolas" Margin="0,8,0,0"/><TextBlock Text="{Binding WeeklyTime}" Foreground="#91B8A6" Margin="0,6,0,0"/></StackPanel></Border>
    <Border Grid.Column="1" Background="#1C2938" CornerRadius="12" Padding="18" Margin="0,0,12,0"><StackPanel><TextBlock Text="已完成" Foreground="#A6B8C8"/><TextBlock Text="{Binding CompletionSummary}" FontSize="28" Margin="0,8,0,0"/></StackPanel></Border>
    <Border Grid.Column="2" Background="#1C2938" CornerRadius="12" Padding="18"><StackPanel><TextBlock Text="本地保存" Foreground="#A6B8C8"/><TextBlock Text="离线可用" FontSize="22" Margin="0,12,0,0"/></StackPanel></Border>
   </Grid>
