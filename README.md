@@ -69,3 +69,5 @@ plugins/codex-pet-focus 包含 .codex-plugin/plugin.json、一个简短技能和
 ## 许可
 
 MIT。实现来源见 [references](docs/references.md)。不分发 Codex 客户端代码或角色素材。
+
+今日专注卡片同时显示从本周一到当前显示日期的累计专注时长，跨日任务按实际计时日期归入各周。

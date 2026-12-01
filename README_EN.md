@@ -63,3 +63,5 @@ The application reads only its local task data and the minimum Codex pet window 
 ## License
 
 MIT. Design references are listed in [docs/references.md](docs/references.md). Codex client code and character artwork are not distributed.
+
+The daily focus card also totals recorded focus time from Monday through the displayed date. Sessions spanning midnight count toward the days on which time was recorded.

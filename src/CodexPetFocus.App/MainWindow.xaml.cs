@@ -68,6 +68,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     public string HeaderDate => displayedDate.ToDateTime(TimeOnly.MinValue).ToString("yyyy年M月d日 dddd", CultureInfo.GetCultureInfo("zh-CN"));
 
+    public string WeeklyTime => $"本周累计 {DurationFormatter.Format(engine.WeekToDateTime(displayedDate))}";
+
     public string DailyTime => DurationFormatter.Format(engine.DayTime(displayedDate));
 
     public string CompletionSummary
@@ -542,6 +544,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         foreach (var row in Tasks)
             row.Refresh(engine, displayedDate, storageFailed);
         OnPropertyChanged(nameof(DailyTime));
+        OnPropertyChanged(nameof(WeeklyTime));
         OnPropertyChanged(nameof(CompletionSummary));
     }
 
