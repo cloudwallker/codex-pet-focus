@@ -63,3 +63,5 @@ The application reads only its local task data and the minimum Codex pet window 
 ## License
 
 MIT. Design references are listed in [docs/references.md](docs/references.md). Codex client code and character artwork are not distributed.
+
+In the plan editor, Enter adds a line and Ctrl+Enter submits the batch. Holding the shortcut submits only once.

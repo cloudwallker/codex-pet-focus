@@ -69,3 +69,5 @@ plugins/codex-pet-focus 包含 .codex-plugin/plugin.json、一个简短技能和
 ## 许可
 
 MIT。实现来源见 [references](docs/references.md)。不分发 Codex 客户端代码或角色素材。
+
+在今日计划输入框中，Enter 换行，Ctrl+Enter 提交整批任务。按住快捷键也只提交一次。
