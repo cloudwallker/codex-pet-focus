@@ -119,6 +119,13 @@ public sealed class FocusEngine
     }
 
     public TimeSpan TaskTime(Guid id) => TimeSpan.FromTicks(Data.Slices.Where(s => s.TaskId == id).Sum(s => s.DurationTicks));
+    public TimeSpan WeekToDateTime(DateOnly date)
+    {
+        int daysSinceMonday = ((int)date.DayOfWeek + 6) % 7;
+        int monday = date.DayNumber - daysSinceMonday;
+        return TimeSpan.FromTicks(Data.Slices.Where(s => s.Date.DayNumber >= monday && s.Date <= date).Sum(s => s.DurationTicks));
+    }
+
     public TimeSpan DayTime(DateOnly date) => TimeSpan.FromTicks(Data.Slices.Where(s => s.Date == date).Sum(s => s.DurationTicks));
     private FocusTask RequireTask(Guid id) => Data.Tasks.FirstOrDefault(t => t.Id == id) ?? throw new ArgumentException("找不到指定任务。");
 }
