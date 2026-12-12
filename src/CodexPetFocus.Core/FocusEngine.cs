@@ -42,6 +42,10 @@ public sealed class FocusEngine
         return added;
     }
 
+    public string ExportChecklist(DateOnly date) =>
+        string.Join(Environment.NewLine, Data.Tasks.Where(t => t.PlannedDate == date)
+            .Select(t => $"- [{(t.Completed ? 'x' : ' ')}] {t.Title}"));
+
     public void Start(Guid id)
     {
         var task = RequireTask(id);

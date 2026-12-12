@@ -17,6 +17,7 @@
   <DockPanel Grid.Row="2" Margin="0,0,0,12" LastChildFill="True">
    <Button DockPanel.Dock="Right" Content="暂停当前任务" Click="PauseAllClick" Margin="10,0,0,0"/>
    <Button DockPanel.Dock="Right" Content="转入昨日未完成" Click="CarryYesterdayClick"/>
+   <Button DockPanel.Dock="Right" Content="复制清单" ToolTip="将今日任务和勾选状态复制为 Markdown" Click="CopyChecklistClick" Margin="0,0,10,0"/>
    <TextBlock Text="下一步 · 任务清单" VerticalAlignment="Center" FontSize="17" FontWeight="SemiBold"/>
   </DockPanel>
   <Border Grid.Row="3" Background="#151F2C" BorderBrush="#334858" BorderThickness="1" CornerRadius="12" Padding="12" MinHeight="170">

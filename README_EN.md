@@ -67,3 +67,5 @@ MIT. Design references are listed in [docs/references.md](docs/references.md). C
 In the plan editor, Enter adds a line and Ctrl+Enter submits the batch. Holding the shortcut submits only once.
 
 Paste a Markdown checklist into today’s plan. `- [ ] Read` becomes a pending task and `- [x] Review` becomes a completed one. Empty checkboxes are skipped. Ordinary text still creates one task per line.
+
+Select **复制清单** to copy the displayed day’s tasks in order as a Markdown checklist. Completed items stay checked. An empty day leaves the clipboard untouched.

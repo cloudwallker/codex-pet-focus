@@ -350,6 +350,25 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
 
+    private void CopyChecklistClick(object sender, RoutedEventArgs args)
+    {
+        var text = engine.ExportChecklist(displayedDate);
+        if (text.Length == 0)
+        {
+            SetStatus("今日还没有可复制的任务。");
+            return;
+        }
+        try
+        {
+            Clipboard.SetText(text);
+            SetStatus("已复制今日 Markdown 清单。");
+        }
+        catch (System.Runtime.InteropServices.ExternalException)
+        {
+            SetStatus("剪贴板暂不可用，请稍后重试。");
+        }
+    }
+
     private void CarryYesterdayClick(object sender, RoutedEventArgs args)
     {
         if (!CanMutate())
