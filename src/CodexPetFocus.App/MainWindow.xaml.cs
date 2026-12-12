@@ -309,7 +309,20 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         PetStatus = $"原桌宠：已定位 · Codex {result.Target.Version}；仅显示横幅，不控制桌宠";
     }
 
-    private void AddPlanClick(object sender, RoutedEventArgs args)
+    private void PlanInputKeyDown(object sender, System.Windows.Input.KeyEventArgs args)
+    {
+        if (args.Key != System.Windows.Input.Key.Enter ||
+            System.Windows.Input.Keyboard.Modifiers != System.Windows.Input.ModifierKeys.Control)
+            return;
+
+        args.Handled = true;
+        if (!args.IsRepeat)
+            AddPlan();
+    }
+
+    private void AddPlanClick(object sender, RoutedEventArgs args) => AddPlan();
+
+    private void AddPlan()
     {
         if (!CanMutate())
             return;
@@ -336,6 +349,25 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         catch (Exception error)
         {
             SetStatus($"无法加入任务：{error.Message}");
+        }
+    }
+
+    private void CopyChecklistClick(object sender, RoutedEventArgs args)
+    {
+        var text = engine.ExportChecklist(displayedDate);
+        if (text.Length == 0)
+        {
+            SetStatus("今日还没有可复制的任务。");
+            return;
+        }
+        try
+        {
+            Clipboard.SetText(text);
+            SetStatus("已复制今日 Markdown 清单。");
+        }
+        catch (System.Runtime.InteropServices.ExternalException)
+        {
+            SetStatus("剪贴板暂不可用，请稍后重试。");
         }
     }
 

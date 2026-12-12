@@ -64,4 +64,10 @@ The application reads only its local task data and the minimum Codex pet window 
 
 MIT. Design references are listed in [docs/references.md](docs/references.md). Codex client code and character artwork are not distributed.
 
+In the plan editor, Enter adds a line and Ctrl+Enter submits the batch. Holding the shortcut submits only once.
+
+Paste a Markdown checklist into today’s plan. `- [ ] Read` becomes a pending task and `- [x] Review` becomes a completed one. Empty checkboxes are skipped. Ordinary text still creates one task per line.
+
+Select **复制清单** to copy the displayed day’s tasks in order as a Markdown checklist. Completed items stay checked. An empty day leaves the clipboard untouched.
+
 The daily focus card also totals recorded focus time from Monday through the displayed date. Sessions spanning midnight count toward the days on which time was recorded.
