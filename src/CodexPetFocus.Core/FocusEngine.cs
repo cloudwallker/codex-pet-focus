@@ -19,11 +19,25 @@ public sealed class FocusEngine
 
     public IReadOnlyList<FocusTask> AddPlan(string text, DateOnly date)
     {
+        static (string Title, bool Completed) ParseLine(string line)
+        {
+            // Only consume explicit Markdown checklist markers. Plain bullets
+            // and bracketed labels are valid task titles.
+            if (line.Length >= 5 && line[0] is '-' or '*' or '+' && line[1..3] == " [" &&
+                line[3] is ' ' or 'x' or 'X' && line[4] == ']' &&
+                (line.Length == 5 || char.IsWhiteSpace(line[5])))
+                return (line[5..].TrimStart(), line[3] != ' ');
+            return (line, false);
+        }
+
         var titles = text.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries)
-            .Select(x => x.Trim()).Where(x => x.Length > 0).ToArray();
-        if (titles.Any(x => x.Length > 500))
+            .Select(x => ParseLine(x.Trim())).Where(x => x.Title.Length > 0).ToArray();
+        if (titles.Any(x => x.Title.Length > 500))
             throw new ArgumentException("任务标题不能超过 500 个字符。");
-        var added = titles.Select(title => new FocusTask { Title = title, PlannedDate = date }).ToArray();
+        var added = titles.Select(row => new FocusTask
+        {
+            Title = row.Title, PlannedDate = date, Completed = row.Completed
+        }).ToArray();
         Data.Tasks.AddRange(added);
         return added;
     }

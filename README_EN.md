@@ -65,3 +65,5 @@ The application reads only its local task data and the minimum Codex pet window 
 MIT. Design references are listed in [docs/references.md](docs/references.md). Codex client code and character artwork are not distributed.
 
 In the plan editor, Enter adds a line and Ctrl+Enter submits the batch. Holding the shortcut submits only once.
+
+Paste a Markdown checklist into today’s plan. `- [ ] Read` becomes a pending task and `- [x] Review` becomes a completed one. Empty checkboxes are skipped. Ordinary text still creates one task per line.
