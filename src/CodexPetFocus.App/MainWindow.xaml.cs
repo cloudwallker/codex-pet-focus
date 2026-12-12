@@ -22,6 +22,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private readonly bool customDataDirectory;
     private readonly bool smokeTest;
     private DateOnly displayedDate;
+    private FocusSummary summary = new(TimeSpan.Zero, TimeSpan.Zero, 0, new Dictionary<Guid, TimeSpan>());
     private long lastCheckpoint = Stopwatch.GetTimestamp();
     private bool storageFailed;
     private string transientStatus = "";
@@ -68,9 +69,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     public string HeaderDate => displayedDate.ToDateTime(TimeOnly.MinValue).ToString("yyyy年M月d日 dddd", CultureInfo.GetCultureInfo("zh-CN"));
 
-    public string WeeklyTime => $"本周累计 {DurationFormatter.Format(engine.WeekToDateTime(displayedDate))}";
+    public string WeeklyTime => $"本周累计 {DurationFormatter.Format(summary.Weekly)}";
 
-    public string DailyTime => DurationFormatter.Format(engine.DayTime(displayedDate));
+    public string DailyTime => DurationFormatter.Format(summary.Daily);
+
+    public string TimedTaskSummary => $"今日计时 {summary.TimedTasks} 项";
 
     public string CompletionSummary
     {
@@ -573,8 +576,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private void RefreshRowValues()
     {
+        summary = engine.Summarize(displayedDate, Tasks.Select(row => row.Id));
         foreach (var row in Tasks)
-            row.Refresh(engine, displayedDate, storageFailed);
+            row.Refresh(engine, displayedDate, storageFailed, summary.TaskTotals[row.Id]);
+        OnPropertyChanged(nameof(TimedTaskSummary));
         OnPropertyChanged(nameof(DailyTime));
         OnPropertyChanged(nameof(WeeklyTime));
         OnPropertyChanged(nameof(CompletionSummary));
@@ -651,12 +656,12 @@ public sealed class TaskRowViewModel(CoreTask task) : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    public void Refresh(FocusEngine engine, DateOnly displayedDate, bool storageFailed)
+    public void Refresh(FocusEngine engine, DateOnly displayedDate, bool storageFailed, TimeSpan total)
     {
         Completed = task.Completed;
         IsRunning = engine.RunningTaskId == task.Id;
         CanStart = !task.Completed && !storageFailed && !IsRunning;
-        Elapsed = DurationFormatter.Format(engine.TaskTime(task.Id));
+        Elapsed = DurationFormatter.Format(total);
         Status = IsRunning && task.PlannedDate != displayedDate
             ? $"跨日进行中 · {task.PlannedDate:yyyy-MM-dd}"
             : IsRunning

@@ -71,3 +71,5 @@ Paste a Markdown checklist into today’s plan. `- [ ] Read` becomes a pending t
 Select **复制清单** to copy the displayed day’s tasks in order as a Markdown checklist. Completed items stay checked. An empty day leaves the clipboard untouched.
 
 The daily focus card also totals recorded focus time from Monday through the displayed date. Sessions spanning midnight count toward the days on which time was recorded.
+
+The completion card also counts distinct tasks with recorded time on the displayed day. A task spanning midnight contributes on both days, while each row keeps its lifetime total. Run `dotnet run --project tools/FocusChecks` to check day and week boundaries.

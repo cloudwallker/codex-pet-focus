@@ -118,6 +118,29 @@ public sealed class FocusEngine
         return added;
     }
 
+    // A refresh uses one snapshot of the recorded slices. Do not call Tick here.
+    public FocusSummary Summarize(DateOnly date, IEnumerable<Guid> visibleTaskIds)
+    {
+        int monday = date.DayNumber - ((int)date.DayOfWeek + 6) % 7;
+        visibleTaskIds.TryGetNonEnumeratedCount(out int capacity);
+        var totals = new Dictionary<Guid, TimeSpan>(capacity);
+        foreach (var id in visibleTaskIds) totals.TryAdd(id, TimeSpan.Zero);
+        var active = new HashSet<Guid>(capacity);
+        long daily = 0;
+        long weekly = 0;
+        foreach (var slice in Data.Slices)
+        {
+            if (totals.TryGetValue(slice.TaskId, out var total))
+                totals[slice.TaskId] = total + TimeSpan.FromTicks(slice.DurationTicks);
+            if (slice.Date.DayNumber < monday || slice.Date > date) continue;
+            weekly = checked(weekly + slice.DurationTicks);
+            if (slice.Date != date) continue;
+            daily = checked(daily + slice.DurationTicks);
+            if (slice.DurationTicks > 0) active.Add(slice.TaskId);
+        }
+        return new FocusSummary(TimeSpan.FromTicks(daily), TimeSpan.FromTicks(weekly), active.Count, totals);
+    }
+
     public TimeSpan TaskTime(Guid id) => TimeSpan.FromTicks(Data.Slices.Where(s => s.TaskId == id).Sum(s => s.DurationTicks));
     public TimeSpan WeekToDateTime(DateOnly date)
     {
@@ -129,3 +152,9 @@ public sealed class FocusEngine
     public TimeSpan DayTime(DateOnly date) => TimeSpan.FromTicks(Data.Slices.Where(s => s.Date == date).Sum(s => s.DurationTicks));
     private FocusTask RequireTask(Guid id) => Data.Tasks.FirstOrDefault(t => t.Id == id) ?? throw new ArgumentException("找不到指定任务。");
 }
+
+public sealed record FocusSummary(
+    TimeSpan Daily,
+    TimeSpan Weekly,
+    int TimedTasks,
+    IReadOnlyDictionary<Guid, TimeSpan> TaskTotals);
